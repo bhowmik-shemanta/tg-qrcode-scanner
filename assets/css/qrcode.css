@@ -1,73 +1,69 @@
 /**
  * QRCode CSS Styles
- * 
- * This file contains all the styles for our QR code display.
- * It positions the QR code and makes it look nice!
  */
 
 /* Container for the QR code */
 .tg-qrcode-container {
-    position: fixed;           /* Fixed position so it stays in place when scrolling */
-    z-index: 9999;            /* High z-index to appear above other content */
-    background: #ffffff;       /* White background */
-    padding: 15px;            /* Space around the QR code */
-    border-radius: 8px;       /* Rounded corners */
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);  /* Shadow for depth */
-    transition: transform 0.3s ease;  /* Smooth animation */
+    position: fixed;
+    z-index: 9999;
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
 }
 
 /* Position: Bottom Right (default) */
 .tg-qrcode-container.bottom-right {
-    bottom: 20px;             /* 20px from bottom */
-    right: 20px;              /* 20px from right */
+    bottom: 20px;
+    right: 20px;
 }
 
 /* Position: Bottom Left */
 .tg-qrcode-container.bottom-left {
-    bottom: 20px;             /* 20px from bottom */
-    left: 20px;               /* 20px from left */
+    bottom: 20px;
+    left: 20px;
 }
 
 /* Hover effect - slightly enlarge */
 .tg-qrcode-container:hover {
-    transform: scale(1.05);   /* Grow 5% on hover */
+    transform: scale(1.05);
 }
 
 /* Heading text styling */
 .tg-qrcode-heading {
-    text-align: center;       /* Center the text */
-    font-size: 14px;          /* Font size */
-    font-weight: 600;         /* Semi-bold */
-    color: #333333;           /* Dark gray color */
-    margin-bottom: 10px;      /* Space below heading */
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 10px;
 }
 
 /* The QR code itself */
 .tg-qrcode {
-    display: flex;            /* Flexbox for centering */
-    justify-content: center;  /* Center horizontally */
-    align-items: center;      /* Center vertically */
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 /* Responsive design for mobile devices */
 @media screen and (max-width: 768px) {
     .tg-qrcode-container {
-        padding: 10px;        /* Less padding on mobile */
+        padding: 10px;
     }
     
     .tg-qrcode-container.bottom-right {
-        right: 10px;          /* Closer to edge on mobile */
+        right: 10px;
         bottom: 10px;
     }
     
     .tg-qrcode-container.bottom-left {
-        left: 10px;           /* Closer to edge on mobile */
+        left: 10px;
         bottom: 10px;
     }
     
     .tg-qrcode-heading {
-        font-size: 12px;      /* Smaller font on mobile */
+        font-size: 12px;
         margin-bottom: 8px;
     }
 }
@@ -85,5 +81,5 @@
 }
 
 .tg-qrcode-container {
-    animation: qrcode-fade-in 0.5s ease-out;  /* Fade in animation */
+    animation: qrcode-fade-in 0.5s ease-out;
 }

@@ -47,8 +47,12 @@ class TG_QRCode_Scanner {
         if ( ! class_exists( 'TG_QRCode_Scanner_Display' ) ) {
             require_once TG_QR_CODE_SCANNER_PLUGIN_PATH . 'includes/class-qrcode-display.php';
         }
-    
+
+        if ( ! function_exists( 'tg_admin_panel' ) ) {
+            require_once TG_QR_CODE_SCANNER_PLUGIN_PATH . 'includes/tg-admin-panel.php';
         }
+    
+    }
 
     /**
      * Initialize Dependencies

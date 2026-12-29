@@ -1,7 +1,7 @@
 <?php
 
 if ( ! defined( 'ABSPATH' ) ) {
-    exit; // Exit if accessed directly
+    exit;
 }
 
 class TG_QRCode_Scanner_Display {
@@ -10,23 +10,21 @@ class TG_QRCode_Scanner_Display {
     }
 
     function add_qrcode_to_content($content) {
-        // Sample markup:
-        // <div class="tg-qrcode-container bottom-right">
-        //     <div class="tg-qrcode-heading">Scan to Share</div>
-        //     <div class="tg-qrcode" data-size="128" data-color="#000000"></div>
-        // </div>
-        if ( ! is_singular() ) {
+        if ( ! tg_qrcode_should_display() ) {
             return $content;
         }
 
-        $position  = apply_filters('tg_qrcode_position','bottom-right');
-        $size = apply_filters('tg_qrcode_size',128);
-        $color = apply_filters('tg_qrcode_color',"#000000");
-        $heading = apply_filters('tg_qrcode_heading',"Scan Me");
+        $settings = tg_qrcode_get_settings();
+        $position = apply_filters('tg_qrcode_position', $settings['position']);
+        $size = apply_filters('tg_qrcode_size', $settings['size']);
+        $color = apply_filters('tg_qrcode_color', $settings['color']);
+        $heading = apply_filters('tg_qrcode_heading', $settings['heading']);
 
-        $content .= "<div class='tg-qrcode-container $position'>"; //we need to escape
-        $content .= "<div class='tg-qrcode-heading'>$heading</div>"; //escape html
-        $content .= "<div class='tg-qrcode' data-size='$size' data-color='$color'></div>"; //escape please
+        $content .= "<div class='tg-qrcode-container " . esc_attr( $position ) . "'>";
+        if ( '' !== $heading ) {
+            $content .= "<div class='tg-qrcode-heading'>" . esc_html( $heading ) . "</div>";
+        }
+        $content .= "<div class='tg-qrcode' data-size='" . esc_attr( $size ) . "' data-color='" . esc_attr( $color ) . "'></div></div>";
 
         return $content;
     }
